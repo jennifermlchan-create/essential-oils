@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NavelAroma | Essential Oils for Belly Button Therapy</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS to simulate Tailwind CSS Modules workflow & custom styling */
+        .store-container {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        /* Custom scrollbar for shopping cart */
+        #cart-items-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        #cart-items-container::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="store-container bg-stone-50 text-stone-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <header id="main-header" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span id="brand-logo" class="text-xl font-serif tracking-wide text-amber-800 font-bold">NavelAroma</span>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+                <a href="#products-section" class="hover:text-amber-800 transition-colors">Products</a>
+                <a href="#instructions-section" class="hover:text-amber-800 transition-colors">How It Works</a>
+                <a href="#benefits-section" class="hover:text-amber-800 transition-colors">Benefits</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <button id="cart-toggle-btn" class="relative bg-amber-50 hover:bg-amber-100 text-amber-900 px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    Cart (<span id="cart-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8 w-full flex-grow">
+        
+        <!-- Left 3 Columns: Storefront Catalog & Instructions -->
+        <main class="lg:col-span-3 space-y-16">
+            
+            <!-- Hero Section -->
+            <section id="hero-section" class="bg-amber-900 text-amber-50 rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-sm">
+                <div class="relative z-10 max-w-xl space-y-4">
+                    <span class="bg-amber-800/80 text-amber-200 text-xs uppercase tracking-widest px-3 py-1 rounded-full font-semibold">Pechoti Method</span>
+                    <h1 class="text-3xl sm:text-5xl font-serif font-bold leading-tight">Ancient Belly Button Oil Therapy</h1>
+                    <p class="text-amber-100 text-sm sm:text-base leading-relaxed">Nourish your body from its core. Our organic essential oil blends are formulated to be absorbed through the navel to promote deep relaxation, balance, and vitality.</p>
+                    <div class="pt-2">
+                        <a href="#products-section" id="hero-cta-btn" class="bg-stone-50 text-amber-900 hover:bg-stone-100 px-6 py-3 rounded-xl font-medium text-sm transition-colors inline-block shadow-md">Explore Blends</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products-section" class="space-y-6">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <h2 class="text-2xl font-serif font-bold text-stone-900">Aromatic Blends</h2>
+                        <p class="text-sm text-stone-500">Pure botanical extractions designed for navel application.</p>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Product Card 1 -->
+                    <div class="product-card bg-white border border-stone-200 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow" data-id="p1" data-price="28.00">
+                        <div>
+                            <div class="bg-stone-100 h-48 rounded-xl mb-4 flex items-center justify-center text-stone-400 font-serif italic text-sm">
+                                [Botanical Oil Bottle]
+                            </div>
+                            <h3 class="product-name font-semibold text-stone-900 text-lg">Calm Core Elixir</h3>
+                            <p class="product-desc text-xs text-stone-500 mt-1">Infused with Lavender and Chamomile to soothe anxiety and promote restful sleep.</p>
+                        </div>
+                        <div class="mt-6 flex items-center justify-between">
+                            <span class="product-price text-amber-900 font-bold text-lg">$28.00</span>
+                            <button class="add-to-cart-btn bg-stone-900 hover:bg-amber-900 text-white px-4 py-2 rounded-xl text-xs font-medium transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="product-card bg-white border border-stone-200 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow" data-id="p2" data-price="32.00">
+                        <div>
+                            <div class="bg-stone-100 h-48 rounded-xl mb-4 flex items-center justify-center text-stone-400 font-serif italic text-sm">
+                                [Botanical Oil Bottle]
+                            </div>
+                            <h3 class="product-name font-semibold text-stone-900 text-lg">Vitality Zenith</h3>
+                            <p class="product-desc text-xs text-stone-500 mt-1">Blended with Ginger, Peppermint, and Sweet Orange to awaken digestion and energy.</p>
+                        </div>
+                        <div class="mt-6 flex items-center justify-between">
+                            <span class="product-price text-amber-900 font-bold text-lg">$32.00</span>
+                            <button class="add-to-cart-btn bg-stone-900 hover:bg-amber-900 text-white px-4 py-2 rounded-xl text-xs font-medium transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="product-card bg-white border border-stone-200 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow" data-id="p3" data-price="30.00">
+                        <div>
+                            <div class="bg-stone-100 h-48 rounded-xl mb-4 flex items-center justify-center text-stone-400 font-serif italic text-sm">
+                                [Botanical Oil Bottle]
+                            </div>
+                            <h3 class="product-name font-semibold text-stone-900 text-lg">Serene Balance</h3>
+                            <p class="product-desc text-xs text-stone-500 mt-1">Frankincense and Rose Geranium to harmonize hormonal equilibrium and inner peace.</p>
+                        </div>
+                        <div class="mt-6 flex items-center justify-between">
+                            <span class="product-price text-amber-900 font-bold text-lg">$30.00</span>
+                            <button class="add-to-cart-btn bg-stone-900 hover:bg-amber-900 text-white px-4 py-2 rounded-xl text-xs font-medium transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Instructions & Video Section -->
+            <section id="instructions-section" class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 space-y-6">
+                <div>
+                    <h2 class="text-2xl font-serif font-bold text-stone-900">How to Apply</h2>
+                    <p class="text-sm text-stone-500">A step-by-step visual guide on utilizing navel therapy.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Video Instruction Placeholder -->
+                    <div id="video-container" class="relative bg-stone-900 rounded-2xl overflow-hidden aspect-video flex items-center justify-center text-stone-400 shadow-inner">
+                        <video id="instruction-video" class="w-full h-full object-cover opacity-80" controls poster="">
+                            <!-- Fallback source placeholder -->
+                            <source src="" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div id="video-overlay-text" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-stone-950/40 pointer-events-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-stone-200 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-stone-200 text-sm font-medium">Watch Application Guide</span>
+                        </div>
+                    </div>
+
+                    <!-- Steps List -->
+                    <div id="steps-list" class="space-y-4 text-sm text-stone-600">
+                        <div class="flex items-start space-x-3">
+                            <span class="bg-amber-100 text-amber-900 font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 text-xs">1</span>
+                            <p><strong class="text-stone-900">Cleanse:</strong> Ensure your belly button area is clean and thoroughly dried before application.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="bg-amber-100 text-amber-900 font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 text-xs">2</span>
+                            <p><strong class="text-stone-900">Dispense:</strong> Draw 3 to 4 drops of your chosen essential oil blend into the provided dropper.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="bg-amber-100 text-amber-900 font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 text-xs">3</span>
+                            <p><strong class="text-stone-900">Apply & Massage:</strong> Drop the oil directly into the navel cavity. Gently massage in circular motions clockwise for 2-3 minutes.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Right 1 Column: Shopping Cart Sidebar -->
+        <aside id="cart-sidebar" class="lg:col-span-1">
+            <div class="sticky top-24 bg-white border border-stone-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between h-[calc(100vh-8rem)]">
+                
+                <!-- Cart Header -->
+                <div>
+                    <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+                        <h2 id="cart-title" class="font-serif font-bold text-lg text-stone-900">Your Cart</h2>
+                        <button id="clear-cart-btn" class="text-xs text-stone-400 hover:text-red-600 transition-colors">Clear All</button>
+                    </div>
+
+                    <!-- Cart Items Container -->
+                    <div id="cart-items-container" class="py-4 space-y-4 overflow-y-auto max-h-[calc(100vh-22rem)]">
+                        <!-- Empty Cart State -->
+                        <div id="empty-cart-message" class="text-center py-12 text-stone-400 text-sm">
+                            Your cart is empty.
+                        </div>
+                        <!-- Dynamic items will be injected here via JS -->
+                    </div>
+                </div>
+
+                <!-- Cart Footer / Summary -->
+                <div id="cart-footer" class="border-t border-stone-100 pt-4 space-y-3">
+                    <div class="flex justify-between text-sm text-stone-500">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal" class="font-medium text-stone-900">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-stone-500">
+                        <span>Shipping</span>
+                        <span class="font-medium text-stone-900">Free</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-stone-900 pt-2 border-t border-stone-100">
+                        <span>Total</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                    <button id="checkout-btn" class="w-full bg-amber-900 hover:bg-amber-950 text-white py-3 rounded-xl font-medium text-sm transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        Proceed to Checkout
+                    </button>
+                </div>
+
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Footer -->
+    <footer id="main-footer" class="bg-white border-t border-stone-200 mt-16 py-8 text-center text-xs text-stone-500">
+        <p>&copy; 2026 NavelAroma Inc. All rights reserved. Designed for holistic wellness.</p>
+    </footer>
+
+    <!-- Integrated JavaScript DOM Operations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // State Management for Cart
+            let cart = [];
+
+            // DOM Elements Selectors
+            const productCards = document.querySelectorAll('.product-card');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const emptyCartMessage = document.getElementById('empty-cart-message');
+            const cartCountSpan = document.getElementById('cart-count');
+            const cartSubtotalSpan = document.getElementById('cart-subtotal');
+            const cartTotalSpan = document.getElementById('cart-total');
+            const clearCartBtn = document.getElementById('clear-cart-btn');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const videoElement = document.getElementById('instruction-video');
+            const videoOverlay = document.getElementById('video-overlay-text');
+
+            // 1. Product Addition Logic via DOM Event Delegation / Listeners
+            productCards.forEach(card => {
+                const addBtn = card.querySelector('.add-to-cart-btn');
+                const productId = card.getAttribute('data-id');
+                const productName = card.querySelector('.product-name').textContent;
+                const productPrice = parseFloat(card.getAttribute('data-price'));
+
+                addBtn.addEventListener('click', () => {
+                    addItemToCart(productId, productName, productPrice);
+                });
+            });
+
+            function addItemToCart(id, name, price) {
+                const existingItem = cart.find(item => item.id === id);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ id, name, price, quantity: 1 });
+                }
+                renderCart();
+            }
+
+            // 2. Render Cart Functionality
+            function renderCart() {
+                // Clear existing rendered items except template placeholder if empty
+                cartItemsContainer.innerHTML = '';
+
+                if (cart.length === 0) {
+                    cartItemsContainer.appendChild(emptyCartMessage);
+                    emptyCartMessage.style.display = 'block';
+                    cartCountSpan.textContent = '0';
+                    cartSubtotalSpan.textContent = '$0.00';
+                    cartTotalSpan.textContent = '$0.00';
+                    checkoutBtn.disabled = true;
+                    return;
+                }
+
+                emptyCartMessage.style.display = 'none';
+                let totalItemsCount = 0;
+                let subtotal = 0;
+
+                cart.forEach(item => {
+                    totalItemsCount += item.quantity;
+                    subtotal += item.price * item.quantity;
+
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.className = 'cart-item flex items-center justify-between bg-stone-50 p-3 rounded-xl border border-stone-100 text-sm';
+                    cartItemElement.setAttribute('data-id', item.id);
+
+                    cartItemElement.innerHTML = `
+                        <div class="space-y-1">
+                            <h4 class="font-medium text-stone-900">${item.name}</h4>
+                            <p class="text-xs text-stone-500">$${item.price.toFixed(2)} x ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="decrease-qty-btn h-6 w-6 rounded-md bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 flex items-center justify-center text-xs font-bold">-</button>
+                            <span class="text-xs font-semibold w-4 text-center">${item.quantity}</span>
+                            <button class="increase-qty-btn h-6 w-6 rounded-md bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 flex items-center justify-center text-xs font-bold">+</button>
+                            <button class="remove-item-btn text-stone-400 hover:text-red-600 ml-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+
+                    // Attach Event Listeners to item controls dynamically
+                    const decreaseBtn = cartItemElement.querySelector('.decrease-qty-btn');
+                    const increaseBtn = cartItemElement.querySelector('.increase-qty-btn');
+                    const removeBtn = cartItemElement.querySelector('.remove-item-btn');
+
+                    decreaseBtn.addEventListener('click', () => updateQuantity(item.id, -1));
+                    increaseBtn.addEventListener('click', () => updateQuantity(item.id, 1));
+                    removeBtn.addEventListener('click', () => removeItem(item.id));
+
+                    cartItemsContainer.appendChild(cartItemElement);
+                });
+
+                // Update summary totals
+                cartCountSpan.textContent = totalItemsCount;
+                cartSubtotalSpan.textContent = `$${subtotal.toFixed(2)}`;
+                cartTotalSpan.textContent = `$${subtotal.toFixed(2)}`;
+                checkoutBtn.disabled = false;
+            }
+
+            // 3. Quantity & Item Adjustments
+            function updateQuantity(id, change) {
+                const item = cart.find(i => i.id === id);
+                if (item) {
+                    item.quantity += change;
+                    if (item.quantity <= 0) {
+                        removeItem(id);
+                    } else {
+                        renderCart();
+                    }
+                }
+            }
+
+            function removeItem(id) {
+                cart = cart.filter(i => i.id !== id);
+                renderCart();
+            }
+
+            // Clear Cart Button functionality
+            clearCartBtn.addEventListener('click', () => {
+                cart = [];
+                renderCart();
+            });
+
+            // Checkout button interaction simulation
+            checkoutBtn.addEventListener('click', () => {
+                alert('Thank you for your order! Proceeding to secure checkout...');
+                cart = [];
+                renderCart();
+            });
+
+            // 4. Video UI Interaction Control
+            videoElement.addEventListener('play', () => {
+                videoOverlay.style.display = 'none';
+            });
+
+            videoElement.addEventListener('pause', () => {
+                videoOverlay.style.display = 'flex';
+            });
+
+            videoOverlay.addEventListener('click', () => {
+                if (videoElement.paused) {
+                    videoElement.play();
+                } else {
+                    videoElement.pause();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
